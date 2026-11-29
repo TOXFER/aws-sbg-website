@@ -116,55 +116,79 @@
             </div>
         </section>
 
-        <!-- Past Events -->
-        <section class="section events-section" id="events">
-            <div class="section-top">
-                <div>
-                    <span class="eyebrow">OUR JOURNEY</span>
-                    <h2>Past <span>Events.</span></h2>
-                    <p>Moments, memories and milestones from our community.</p>
-                </div>
-                <a href="#events" class="text-link">Explore all events ↗</a>
-            </div>
+      
+<!-- Past Events -->
+<section class="section events-section" id="events">
+    <div class="section-top">
+        <div>
+            <span class="eyebrow">OUR JOURNEY</span>
+            <h2>Past <span>Events.</span></h2>
+            <p>Explore our workshops, activities and community memories.</p>
+        </div>
+    </div>
 
-            <div class="event-grid">
-                <article class="event-card">
-                    <div class="event-image event-image-one">
-                        <span>EVENT 01</span>
-                    </div>
-                    <div class="event-info">
-                        <span class="event-label">WORKSHOP</span>
-                        <h3>AWS Cloud Workshop</h3>
-                        <p>Hands-on learning, cloud fundamentals and practical exploration.</p>
-                        <span class="event-date">Event details coming soon</span>
-                    </div>
-                </article>
+    <div class="event-toolbar">
+        <input
+            type="search"
+            id="eventSearch"
+            placeholder="Search events..."
+            aria-label="Search past events"
+        >
 
-                <article class="event-card">
-                    <div class="event-image event-image-two">
-                        <span>EVENT 02</span>
-                    </div>
-                    <div class="event-info">
-                        <span class="event-label">COMMUNITY</span>
-                        <h3>Tech Community Meetup</h3>
-                        <p>Sharing ideas, connecting developers and exploring innovation.</p>
-                        <span class="event-date">Event details coming soon</span>
-                    </div>
-                </article>
+        <select id="eventFilter" aria-label="Filter events">
+            <option value="all">All Events</option>
+            <option value="workshop">Workshops</option>
+            <option value="meetup">Meetups</option>
+            <option value="hackathon">Hackathons</option>
+        </select>
+    </div>
 
-                <article class="event-card">
-                    <div class="event-image event-image-three">
-                        <span>EVENT 03</span>
-                    </div>
-                    <div class="event-info">
-                        <span class="event-label">LEARNING</span>
-                        <h3>Build & Innovate</h3>
-                        <p>A collaborative space to experiment, learn and create.</p>
-                        <span class="event-date">Event details coming soon</span>
-                    </div>
-                </article>
-            </div>
-        </section>
+    <div class="event-grid" id="pastEventsGrid"></div>
+
+    <p class="empty-message" id="noEvents" hidden>
+        No events found. Try another search.
+    </p>
+</section>
+
+<!-- Upcoming Events -->
+<section class="section upcoming-section" id="upcoming">
+    <div class="section-top">
+        <div>
+            <span class="eyebrow">WHAT'S NEXT?</span>
+            <h2>Upcoming <span>Events.</span></h2>
+            <p>Discover what's happening next in our community.</p>
+        </div>
+    </div>
+
+    <div class="event-grid" id="upcomingEventsGrid"></div>
+
+    <p class="empty-message" id="noUpcomingEvents" hidden>
+        No upcoming events announced yet. Stay tuned!
+    </p>
+</section>
+
+<!-- Event Details Popup -->
+<div class="event-modal" id="eventModal" aria-hidden="true">
+    <div class="event-modal-content" role="dialog"
+         aria-modal="true" aria-labelledby="modalTitle">
+
+        <button class="modal-close" id="closeModal"
+                aria-label="Close event details">×</button>
+
+        <div id="modalImage" class="modal-image"></div>
+
+        <div class="modal-body">
+            <span class="event-label" id="modalCategory"></span>
+            <h2 id="modalTitle"></h2>
+            <p id="modalDate" class="event-date"></p>
+            <p id="modalDescription"></p>
+            <div id="modalGallery" class="modal-gallery"></div>
+            <a id="modalRegistration" class="btn btn-primary"
+               href="#" target="_blank" rel="noopener"
+               hidden>Register for event ↗</a>
+        </div>
+    </div>
+</div>
 
         <!-- Upcoming Events -->
         <section class="section upcoming-section" id="upcoming">
