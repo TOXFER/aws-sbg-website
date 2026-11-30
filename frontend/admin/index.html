@@ -1,0 +1,124 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AWS SBG | Admin Dashboard</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+  <header class="admin-header">
+    <a href="../index.html" class="admin-brand">AWS <span>SBG</span></a>
+    <div class="admin-header-right">
+      <span class="admin-status">Admin Panel</span>
+      <a href="../index.html" class="admin-back">View Website ↗</a>
+    </div>
+  </header>
+
+  <main class="admin-container">
+    <section class="admin-welcome">
+      <p class="section-tag">CONTROL CENTER</p>
+      <h1>Admin Dashboard</h1>
+      <p>Manage events and keep your community updated.</p>
+    </section>
+
+    <section class="admin-stats">
+      <div class="admin-stat">
+        <span>Total Events</span>
+        <strong id="totalEvents">0</strong>
+      </div>
+      <div class="admin-stat">
+        <span>Upcoming Events</span>
+        <strong id="upcomingEvents">0</strong>
+      </div>
+    </section>
+
+    <section class="admin-panel">
+      <div class="admin-panel-heading">
+        <div>
+          <p class="section-tag">EVENT MANAGEMENT</p>
+          <h2>Add New Event</h2>
+        </div>
+      </div>
+
+      <form id="eventForm" class="admin-form">
+        <div class="admin-field">
+          <label for="eventTitle">Event title</label>
+          <input id="eventTitle" type="text" placeholder="e.g. AWS Cloud Workshop" required>
+        </div>
+
+        <div class="admin-field">
+          <label for="eventCategory">Category</label>
+          <select id="eventCategory" required>
+            <option value="">Select category</option>
+            <option value="workshop">Workshop</option>
+            <option value="meetup">Tech Meetup</option>
+            <option value="hackathon">Hackathon</option>
+          </select>
+        </div>
+
+        <div class="admin-field">
+          <label for="eventDate">Event date</label>
+          <input id="eventDate" type="date" required>
+        </div>
+
+        <div class="admin-field">
+          <label for="eventDescription">Description</label>
+          <textarea id="eventDescription" rows="4" placeholder="Describe your event..." required></textarea>
+        </div>
+
+        <div class="admin-field">
+          <label for="eventCover">Cover image</label>
+         <input id="eventGallery" type="file" accept="image/*" multiple>
+
+<button type="button" id="addMoreImages" class="admin-add-image">
+  + Add Image
+</button>
+
+<div id="galleryPreview" class="image-preview gallery-preview"></div>
+        </div>
+
+        
+<div class="admin-field">
+  <label for="eventGallery">Gallery images</label>
+
+  <input id="eventGallery" type="file" accept="image/*" multiple>
+
+  <button type="button" id="addMoreImages" class="admin-add-image">
+    + Add Image
+  </button>
+
+  <div id="galleryPreview" class="image-preview gallery-preview"></div>
+</div>
+
+
+        <div class="admin-field">
+          <label for="eventRegistration">Registration link (optional)</label>
+          <input id="eventRegistration" type="url" placeholder="https://...">
+        </div>
+
+        <div class="admin-field admin-checkbox">
+          <input id="eventIsUpcoming" type="checkbox">
+          <label for="eventIsUpcoming">Mark as an upcoming event</label>
+        </div>
+
+        <button type="submit" class="admin-submit">Add Event</button>
+        <p id="formMessage" class="admin-message" role="status"></p>
+      </form>
+      <section class="admin-panel" style="margin-top: 30px;">
+  <div class="admin-panel-heading">
+    <p class="section-tag">MANAGE CONTENT</p>
+    <h2>Existing Events</h2>
+  </div>
+
+  <div id="adminEventsList"></div>
+</section>
+    </section>
+  </main>
+
+  <script src="admin.js"></script>
+</body>
+</html>

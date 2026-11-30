@@ -45,6 +45,25 @@ const upcomingEvents = [
     // }
 ];
 
+// Load events created from the admin dashboard
+const adminEvents = JSON.parse(
+  localStorage.getItem("awsSbgEvents") || "[]"
+).map(event => ({
+  ...event,
+  image: event.coverImage || "",
+  gallery: event.galleryImages || [],
+  registration: event.registrationLink || ""
+}));
+
+// Add admin events to the correct event list
+pastEvents.push(
+  ...adminEvents.filter(event => !event.isUpcoming)
+);
+
+upcomingEvents.push(
+  ...adminEvents.filter(event => event.isUpcoming)
+);
+
 // =====================================
 // ELEMENTS
 // =====================================
