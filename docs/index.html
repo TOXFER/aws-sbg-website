@@ -1,0 +1,265 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AWS Student Builder Group - Learn, build and innovate together.">
+    <title>AWS SBG | Build. Learn. Innovate.</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Navigation -->
+    <header class="navbar">
+        <a href="#" class="logo">
+            <span class="logo-icon">☁</span>
+            AWS <span>SBG</span>
+        </a>
+
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">
+            ☰
+        </button>
+
+        <nav class="nav-links" id="navLinks">
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#events">Events</a>
+            <a href="#upcoming">Upcoming</a>
+            <a href="#quiz">Quiz Zone</a>
+            <a href="#team">Our Team</a>
+            <a href="#contact" class="nav-cta">Join Community</a>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Hero -->
+        <section class="hero" id="home">
+            <div class="hero-content">
+                <span class="eyebrow">WELCOME TO AWS SBG</span>
+
+                <h1>
+                    Build the Future.<br>
+                    <span>One Cloud at a Time.</span>
+                </h1>
+
+                <p>
+                    A community of curious minds, builders and innovators.
+                    Explore cloud technology, develop real-world skills
+                    and create something meaningful together.
+                </p>
+
+                <div class="hero-buttons">
+                    <a href="#events" class="btn btn-primary">Explore Events ↗</a>
+                    <a href="#about" class="btn btn-outline">Discover Our Club</a>
+                </div>
+
+                <div class="hero-stats">
+                    <div>
+                        <h3>01</h3>
+                        <p>Learn Together</p>
+                    </div>
+                    <div>
+                        <h3>02</h3>
+                        <p>Build Projects</p>
+                    </div>
+                    <div>
+                        <h3>03</h3>
+                        <p>Grow Together</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-visual">
+                <div class="cloud-orbit orbit-one"></div>
+                <div class="cloud-orbit orbit-two"></div>
+                <div class="cloud-core">
+                    <span>☁</span>
+                    <strong>AWS</strong>
+                    <small>STUDENT BUILDERS</small>
+                </div>
+                <div class="floating-tag tag-one">Cloud Computing</div>
+                <div class="floating-tag tag-two">AI & Innovation</div>
+                <div class="floating-tag tag-three">Build Together</div>
+            </div>
+        </section>
+
+        <!-- About -->
+        <section class="section about" id="about">
+            <div class="section-heading">
+                <span class="eyebrow">WHO WE ARE</span>
+                <h2>More Than Just a <span>Community.</span></h2>
+                <p>
+                    We bring students together to explore technology,
+                    exchange ideas and turn knowledge into real-world projects.
+                </p>
+            </div>
+
+            <div class="feature-grid">
+                <article class="feature-card">
+                    <span class="feature-icon">◈</span>
+                    <h3>Learn</h3>
+                    <p>Explore AWS, cloud computing, AI and emerging technologies.</p>
+                </article>
+
+                <article class="feature-card">
+                    <span class="feature-icon">⌘</span>
+                    <h3>Build</h3>
+                    <p>Work on projects, experiment with ideas and gain practical experience.</p>
+                </article>
+
+                <article class="feature-card">
+                    <span class="feature-icon">↗</span>
+                    <h3>Connect</h3>
+                    <p>Meet passionate students, share knowledge and grow together.</p>
+                </article>
+            </div>
+        </section>
+
+      
+<!-- Past Events -->
+<section class="section events-section" id="events">
+    <div class="section-top">
+        <div>
+            <span class="eyebrow">OUR JOURNEY</span>
+            <h2>Past <span>Events.</span></h2>
+            <p>Explore our workshops, activities and community memories.</p>
+        </div>
+    </div>
+
+    <div class="event-toolbar">
+        <input
+            type="search"
+            id="eventSearch"
+            placeholder="Search events..."
+            aria-label="Search past events"
+        >
+
+        <select id="eventFilter" aria-label="Filter events">
+            <option value="all">All Events</option>
+            <option value="workshop">Workshops</option>
+            <option value="meetup">Meetups</option>
+            <option value="hackathon">Hackathons</option>
+        </select>
+    </div>
+
+    <div class="event-grid" id="pastEventsGrid"></div>
+
+    <p class="empty-message" id="noEvents" hidden>
+        No events found. Try another search.
+    </p>
+</section>
+
+<!-- Upcoming Events -->
+<section class="section upcoming-section" id="upcoming">
+    <div class="section-top">
+        <div>
+            <span class="eyebrow">WHAT'S NEXT?</span>
+            <h2>Upcoming <span>Events.</span></h2>
+            <p>Discover what's happening next in our community.</p>
+        </div>
+    </div>
+
+    <div class="event-grid" id="upcomingEventsGrid"></div>
+
+    <p class="empty-message" id="noUpcomingEvents" hidden>
+        No upcoming events announced yet. Stay tuned!
+    </p>
+</section>
+
+<!-- Event Details Popup -->
+<div class="event-modal" id="eventModal" aria-hidden="true">
+    <div class="event-modal-content" role="dialog"
+         aria-modal="true" aria-labelledby="modalTitle">
+
+        <button class="modal-close" id="closeModal"
+                aria-label="Close event details">×</button>
+
+        <div id="modalImage" class="modal-image"></div>
+
+        <div class="modal-body">
+            <span class="event-label" id="modalCategory"></span>
+            <h2 id="modalTitle"></h2>
+            <p id="modalDate" class="event-date"></p>
+            <p id="modalDescription"></p>
+            <div id="modalGallery" class="modal-gallery"></div>
+            <a id="modalRegistration" class="btn btn-primary"
+               href="#" target="_blank" rel="noopener"
+               hidden>Register for event ↗</a>
+        </div>
+    </div>
+</div>
+
+        <!-- Upcoming Events -->
+        <section class="section upcoming-section" id="upcoming">
+            <div class="section-top">
+                <div>
+                    <span class="eyebrow">WHAT'S NEXT?</span>
+                    <h2>Upcoming <span>Events.</span></h2>
+                    <p>Be part of what's happening next.</p>
+                </div>
+            </div>
+
+            <div class="upcoming-placeholder">
+                <span class="upcoming-icon">◷</span>
+                <h3>Something exciting is coming.</h3>
+                <p>New workshops, events and challenges will be announced here.</p>
+            </div>
+        </section>
+
+        <!-- Quiz -->
+        <section class="quiz-section" id="quiz">
+            <div class="quiz-content">
+                <span class="eyebrow">TEST YOUR KNOWLEDGE</span>
+                <h2>Think You Know <span>Cloud?</span></h2>
+                <p>
+                    Challenge yourself with AWS, programming, AI and
+                    cloud computing quizzes. Learn something new with every question.
+                </p>
+                <a href="#" class="btn btn-primary">Enter Quiz Zone ↗</a>
+            </div>
+
+            <div class="quiz-decoration">
+                <div class="quiz-number">01</div>
+                <div class="quiz-caption">LEARN · PLAY · LEVEL UP</div>
+            </div>
+        </section>
+
+        <!-- Team -->
+        <section class="section team-section" id="team">
+            <div class="section-heading">
+                <span class="eyebrow">THE PEOPLE BEHIND IT</span>
+                <h2>Meet Our <span>Team.</span></h2>
+                <p>Driven by curiosity. United by innovation.</p>
+            </div>
+
+            <div class="team-placeholder">
+                <span>✳</span>
+                <h3>Our community, our strength.</h3>
+                <p>Team profiles will be introduced here.</p>
+            </div>
+        </section>
+
+        <!-- Join -->
+        <section class="join-section" id="contact">
+            <span class="eyebrow">BE PART OF SOMETHING BIGGER</span>
+            <h2>Your Journey Starts <span>Here.</span></h2>
+            <p>Learn new skills, meet builders and create something amazing with us.</p>
+            <a href="mailto:YOUR_CLUB_EMAIL_HERE" class="btn btn-primary">
+                Join Our Community ↗
+            </a>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <a href="#home" class="logo">AWS <span>SBG</span></a>
+        <p>Build. Learn. Innovate.</p>
+        <p class="copyright">
+            © <span id="year"></span> AWS SBG. All rights reserved.
+        </p>
+    </footer>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
