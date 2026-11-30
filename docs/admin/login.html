@@ -1,0 +1,50 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Login | AWS SBG</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+  <header class="admin-header">
+    <a href="../index.html" class="admin-brand">AWS <span>SBG</span></a>
+    <a href="../index.html" class="admin-back">Back to website</a>
+  </header>
+
+  <main class="admin-container">
+    <section class="admin-panel" style="max-width: 460px; margin: 70px auto;">
+      <p class="section-tag">RESTRICTED ACCESS</p>
+      <h1>Admin Login</h1>
+      <p>Sign in using an authorised AWS SBG admin account.</p>
+
+      <form id="loginForm" class="admin-form">
+        <div class="admin-field">
+          <label for="loginEmail">Email address</label>
+          <input id="loginEmail" type="email" required
+            placeholder="Enter your authorised email">
+        </div>
+
+        <div class="admin-field">
+          <label for="loginPassword">Password</label>
+          <input id="loginPassword" type="password" required
+            placeholder="Enter your password">
+        </div>
+
+        <button type="submit" class="admin-submit">
+          Sign In
+        </button>
+
+        <p id="loginMessage" class="admin-message" role="status"></p>
+      </form>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../js/supabase.js"></script>
+  <script src="login.js"></script>
+</body>
+</html>

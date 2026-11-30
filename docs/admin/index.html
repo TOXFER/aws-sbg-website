@@ -19,6 +19,7 @@
   </header>
 
   <main class="admin-container">
+
     <section class="admin-welcome">
       <p class="section-tag">CONTROL CENTER</p>
       <h1>Admin Dashboard</h1>
@@ -30,6 +31,7 @@
         <span>Total Events</span>
         <strong id="totalEvents">0</strong>
       </div>
+
       <div class="admin-stat">
         <span>Upcoming Events</span>
         <strong id="upcomingEvents">0</strong>
@@ -37,6 +39,7 @@
     </section>
 
     <section class="admin-panel">
+
       <div class="admin-panel-heading">
         <div>
           <p class="section-tag">EVENT MANAGEMENT</p>
@@ -45,9 +48,15 @@
       </div>
 
       <form id="eventForm" class="admin-form">
+
         <div class="admin-field">
           <label for="eventTitle">Event title</label>
-          <input id="eventTitle" type="text" placeholder="e.g. AWS Cloud Workshop" required>
+          <input
+            id="eventTitle"
+            type="text"
+            placeholder="e.g. AWS Cloud Workshop"
+            required
+          >
         </div>
 
         <div class="admin-field">
@@ -67,58 +76,94 @@
 
         <div class="admin-field">
           <label for="eventDescription">Description</label>
-          <textarea id="eventDescription" rows="4" placeholder="Describe your event..." required></textarea>
+          <textarea
+            id="eventDescription"
+            rows="4"
+            placeholder="Describe your event..."
+            required
+          ></textarea>
         </div>
 
         <div class="admin-field">
           <label for="eventCover">Cover image</label>
-         <input id="eventGallery" type="file" accept="image/*" multiple>
-
-<button type="button" id="addMoreImages" class="admin-add-image">
-  + Add Image
-</button>
-
-<div id="galleryPreview" class="image-preview gallery-preview"></div>
+          <input
+            id="eventCover"
+            type="file"
+            accept="image/*"
+          >
+          <div id="coverPreview" class="image-preview"></div>
         </div>
 
-        
-<div class="admin-field">
-  <label for="eventGallery">Gallery images</label>
+        <div class="admin-field">
+          <label for="eventGallery">Gallery images</label>
+          <input
+            id="eventGallery"
+            type="file"
+            accept="image/*"
+            multiple
+          >
 
-  <input id="eventGallery" type="file" accept="image/*" multiple>
+          <button
+            type="button"
+            id="addMoreImages"
+            class="admin-add-image"
+          >
+            + Add Image
+          </button>
 
-  <button type="button" id="addMoreImages" class="admin-add-image">
-    + Add Image
-  </button>
-
-  <div id="galleryPreview" class="image-preview gallery-preview"></div>
-</div>
-
+          <div
+            id="galleryPreview"
+            class="image-preview gallery-preview"
+          ></div>
+        </div>
 
         <div class="admin-field">
-          <label for="eventRegistration">Registration link (optional)</label>
-          <input id="eventRegistration" type="url" placeholder="https://...">
+          <label for="eventRegistration">
+            Registration link (optional)
+          </label>
+          <input
+            id="eventRegistration"
+            type="url"
+            placeholder="https://..."
+          >
         </div>
 
         <div class="admin-field admin-checkbox">
           <input id="eventIsUpcoming" type="checkbox">
-          <label for="eventIsUpcoming">Mark as an upcoming event</label>
+          <label for="eventIsUpcoming">
+            Mark as an upcoming event
+          </label>
         </div>
 
-        <button type="submit" class="admin-submit">Add Event</button>
-        <p id="formMessage" class="admin-message" role="status"></p>
-      </form>
-      <section class="admin-panel" style="margin-top: 30px;">
-  <div class="admin-panel-heading">
-    <p class="section-tag">MANAGE CONTENT</p>
-    <h2>Existing Events</h2>
-  </div>
+        <button type="submit" class="admin-submit">
+          Add Event
+        </button>
 
-  <div id="adminEventsList"></div>
-</section>
+        <p
+          id="formMessage"
+          class="admin-message"
+          role="status"
+        ></p>
+
+      </form>
     </section>
+
+    <section class="admin-panel" style="margin-top: 30px;">
+
+      <div class="admin-panel-heading">
+        <p class="section-tag">MANAGE CONTENT</p>
+        <h2>Existing Events</h2>
+      </div>
+
+      <div id="adminEventsList"></div>
+
+    </section>
+
   </main>
 
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../js/supabase.js"></script>
   <script src="admin.js"></script>
+
 </body>
 </html>
